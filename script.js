@@ -1,3 +1,24 @@
+// Floating back-to-top control: hidden at the top, shown after meaningful scroll.
+(() => {
+  const button = document.querySelector(".footer-back-top");
+  if (!button) return;
+  let scheduled = false;
+  function updateBackToTop() {
+    scheduled = false;
+    const visible = window.scrollY > 280;
+    button.classList.toggle("is-visible", visible);
+    button.setAttribute("aria-hidden", String(!visible));
+    button.tabIndex = visible ? 0 : -1;
+  }
+  window.addEventListener("scroll", () => {
+    if (!scheduled) {
+      scheduled = true;
+      window.requestAnimationFrame(updateBackToTop);
+    }
+  }, { passive: true });
+  updateBackToTop();
+})();
+
 const menuToggle = document.getElementById("menuToggle");
 const siteNav = document.getElementById("siteNav");
 if (menuToggle && siteNav) {
