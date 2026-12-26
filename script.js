@@ -81,7 +81,8 @@ if (year) year.textContent = new Date().getFullYear();
       margin: "0", padding: "0", boxSizing: "border-box", objectFit: "cover",
       objectPosition: "center 16%", borderRadius: "22px", zIndex: "2000",
       pointerEvents: "none", transformOrigin: "top left", transform: "translate(0,0) scale(1)",
-      transition: "transform .72s cubic-bezier(.2,.8,.2,1), border-radius .72s ease, box-shadow .72s ease",
+      transition: "transform .38s cubic-bezier(.2,.8,.2,1), border-radius .38s ease, box-shadow .38s ease",
+      opacity: "0.35",
       boxShadow: "0 8px 30px rgba(0,0,0,.25)"
     });
     document.body.appendChild(avatar);
@@ -100,7 +101,7 @@ if (year) year.textContent = new Date().getFullYear();
       header.classList.toggle("logo-photo-active", active);
       busy = false;
       checkScroll();
-    }, 780);
+    }, 430);
   }
   function checkScroll() {
     frame = 0;
