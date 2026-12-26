@@ -1,114 +1,119 @@
 const menuToggle = document.getElementById("menuToggle");
 const siteNav = document.getElementById("siteNav");
-
 if (menuToggle && siteNav) {
   menuToggle.addEventListener("click", () => {
     const isOpen = siteNav.classList.toggle("open");
     menuToggle.setAttribute("aria-expanded", String(isOpen));
     menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
   });
-  siteNav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      siteNav.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.setAttribute("aria-label", "Open navigation");
-    });
-  });
+  siteNav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+    siteNav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation");
+  }));
 }
 
-// Light mode is the default. Persist the visitor's choice across all pages.
+// Light mode is the default; remember the visitor's choice across pages.
 const themeToggle = document.getElementById("themeToggle");
 const root = document.documentElement;
 const themeKey = "eran-portfolio-theme";
 let savedTheme = "light";
 try { savedTheme = localStorage.getItem(themeKey) || "light"; } catch (_) {}
 root.setAttribute("data-theme", savedTheme === "dark" ? "dark" : "light");
-
 function updateThemeButton() {
   if (!themeToggle) return;
-  const isDark = root.getAttribute("data-theme") === "dark";
-  themeToggle.innerHTML = '<span class="theme-icon" aria-hidden="true">' + (isDark ? '☾' : '☀') + '</span>';
-  themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
-  themeToggle.setAttribute("title", isDark ? "Switch to light mode" : "Switch to dark mode");
+  const dark = root.getAttribute("data-theme") === "dark";
+  themeToggle.innerHTML = '<span class="theme-icon" aria-hidden="true">' + (dark ? '☾' : '☀') + '</span>';
+  themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  themeToggle.setAttribute("title", dark ? "Switch to light mode" : "Switch to dark mode");
 }
-
 updateThemeButton();
-if (themeToggle) {
-  themeToggle.addEventListener("click", () => {
-    const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", nextTheme);
-    try { localStorage.setItem(themeKey, nextTheme); } catch (_) {}
-    updateThemeButton();
-  });
-}
-
+if (themeToggle) themeToggle.addEventListener("click", () => {
+  const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  root.setAttribute("data-theme", next);
+  try { localStorage.setItem(themeKey, next); } catch (_) {}
+  updateThemeButton();
+});
 const year = document.getElementById("year");
 if (year) year.textContent = new Date().getFullYear();
 
-
-// Animate the homepage portrait into the compact header avatar as it scrolls away.
+// On the homepage, the hero portrait flies into the circular header avatar
+// only when it reaches the sticky header. Inner pages show the avatar directly.
 (() => {
   const header = document.querySelector(".site-header");
-  const brand = document.querySelector(".site-header .brand");
-  const brandPhoto = document.querySelector(".site-header .brand-portrait");
+  const brand = header && header.querySelector(".brand");
+  const brandPhoto = header && header.querySelector(".brand-portrait");
   const heroPhoto = document.querySelector(".hero-portrait");
   if (!header || !brand || !brandPhoto) return;
-
-  // Inner pages have no large hero portrait, so use the portrait in the logo immediately.
   if (!heroPhoto) {
     header.classList.add("logo-photo-active");
     return;
   }
-
   let active = false;
   let busy = false;
-  let lastY = window.scrollY;
-  let ticking = false;
+  let frame = 0;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function flyPortrait(showPhoto) {
-    if (busy || showPhoto === active) return;
-    const fromEl = showPhoto ? heroPhoto : brandPhoto;
-    const toEl = showPhoto ? brandPhoto : heroPhoto;
-    const from = fromEl.getBoundingClientRect();
-    const to = toEl.getBoundingClientRect();
-    if (!from.width || !to.width) {
-      active = showPhoto;
+  function animatePortrait(show) {
+    if (busy || show === active) return;
+    const source = show ? heroPhoto : brandPhoto;
+    const target = show ? brand : heroPhoto;
+    const a = source.getBoundingClientRect();
+    const b = target.getBoundingClientRect();
+    const visible = a.width > 0 && a.height > 0 && a.bottom > 0 && a.top < window.innerHeight;
+    if (reduceMotion || !visible || !b.width || !b.height) {
+      active = show;
       header.classList.toggle("logo-photo-active", active);
       return;
     }
     busy = true;
-    const clone = document.createElement("img");
-    clone.src = heroPhoto.currentSrc || heroPhoto.src;
-    clone.alt = "";
-    clone.className = "portrait-flight";
-    Object.assign(clone.style, {left: from.left + "px", top: from.top + "px", width: from.width + "px", height: from.height + "px"});
-    document.body.appendChild(clone);
-    if (showPhoto) header.classList.add("logo-photo-active");
+    const avatar = document.createElement("img");
+    avatar.src = heroPhoto.currentSrc || heroPhoto.src;
+    avatar.alt = "";
+    avatar.setAttribute("aria-hidden", "true");
+    const startX = a.left;
+    const startY = a.top;
+    const scale = b.width / a.width;
+    Object.assign(avatar.style, {
+      position: "fixed", left: startX + "px", top: startY + "px",
+      width: a.width + "px", height: a.height + "px", maxWidth: "none",
+      maxHeight: "none", minWidth: "0", minHeight: "0", display: "block",
+      margin: "0", padding: "0", boxSizing: "border-box", objectFit: "cover",
+      objectPosition: "center 16%", borderRadius: "22px", zIndex: "2000",
+      pointerEvents: "none", transformOrigin: "top left", transform: "translate(0,0) scale(1)",
+      transition: "transform .72s cubic-bezier(.2,.8,.2,1), border-radius .72s ease, box-shadow .72s ease",
+      boxShadow: "0 8px 30px rgba(0,0,0,.25)"
+    });
+    document.body.appendChild(avatar);
+    if (show) header.classList.add("logo-photo-active");
     else header.classList.remove("logo-photo-active");
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      Object.assign(clone.style, {left: to.left + "px", top: to.top + "px", width: to.width + "px", height: to.height + "px"});
-    }));
+    avatar.getBoundingClientRect();
+    requestAnimationFrame(() => {
+      const dx = b.left - startX;
+      const dy = b.top - startY;
+      avatar.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
+      avatar.style.borderRadius = "50%";
+    });
     window.setTimeout(() => {
-      clone.remove();
-      active = showPhoto;
+      avatar.remove();
+      active = show;
       header.classList.toggle("logo-photo-active", active);
       busy = false;
-    }, 760);
+      checkScroll();
+    }, 780);
   }
-
   function checkScroll() {
-    ticking = false;
+    frame = 0;
+    if (busy) return;
     const rect = heroPhoto.getBoundingClientRect();
-    const shouldShow = rect.top < 78;
-    if (shouldShow !== active && !busy) flyPortrait(shouldShow);
-    lastY = window.scrollY;
+    const threshold = header.getBoundingClientRect().height + 12;
+    const shouldShow = rect.top < threshold;
+    if (shouldShow !== active) animatePortrait(shouldShow);
   }
-  window.addEventListener("scroll", () => {
-    if (!ticking) {
-      ticking = true;
-      window.requestAnimationFrame(checkScroll);
-    }
-  }, {passive:true});
-  window.addEventListener("resize", checkScroll);
+  function onScroll() {
+    if (!frame) frame = requestAnimationFrame(checkScroll);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
   checkScroll();
 })();

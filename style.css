@@ -72,6 +72,10 @@
 .site-header .brand-portrait{position:absolute;inset:0;width:42px;height:42px;object-fit:cover;object-position:center 18%;border-radius:50%;border:1px solid var(--teal);opacity:0;transform:scale(.55) rotate(-18deg);transition:opacity .4s ease,transform .55s cubic-bezier(.2,.8,.2,1);box-shadow:0 3px 14px rgba(0,0,0,.16)}
 .site-header.logo-photo-active .brand-mark{opacity:0;transform:scale(.55)}
 .site-header.logo-photo-active .brand-portrait{opacity:1;transform:scale(1) rotate(0)}
-.portrait-flight{position:fixed!important;z-index:2000!important;margin:0!important;pointer-events:none!important;object-fit:cover!important;border-radius:50%!important;border:1px solid var(--teal)!important;box-shadow:0 8px 30px rgba(0,0,0,.28)!important;transition:all .72s cubic-bezier(.2,.8,.2,1)!important}
+.portrait-flight{display:block!important;max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;box-sizing:border-box!important;overflow:hidden!important;will-change:transform!important}
 @media(max-width:760px){.site-header .brand{margin-right:0;width:40px;height:40px;flex-basis:40px}.site-header .brand-mark,.site-header .brand-portrait{width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){.site-header .brand-mark,.site-header .brand-portrait,.portrait-flight{transition:none!important}}
+
+
+/* Bounded portrait flight: animate transform only, never let the clone expand. */
+.portrait-flight{display:block!important;max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;box-sizing:border-box!important;overflow:hidden!important;will-change:transform!important}
