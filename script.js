@@ -82,9 +82,10 @@ if (year) year.textContent = new Date().getFullYear();
       objectPosition: "center 16%", borderRadius: "22px", zIndex: "2000",
       pointerEvents: "none", transformOrigin: "top left", transform: "translate(0,0) scale(1)",
       transition: "transform .38s cubic-bezier(.2,.8,.2,1), border-radius .38s ease, box-shadow .38s ease",
-      opacity: "0.35",
+      opacity: "0.2",
       boxShadow: "0 8px 30px rgba(0,0,0,.25)"
     });
+    avatar.style.setProperty("opacity", "0.2", "important");
     document.body.appendChild(avatar);
     if (show) header.classList.add("logo-photo-active");
     else header.classList.remove("logo-photo-active");
