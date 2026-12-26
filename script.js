@@ -7,7 +7,6 @@ if (menuToggle && siteNav) {
     menuToggle.setAttribute("aria-expanded", String(isOpen));
     menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
   });
-
   siteNav.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => {
       siteNav.classList.remove("open");
@@ -17,29 +16,28 @@ if (menuToggle && siteNav) {
   });
 }
 
-// Light mode is the default. Remember an explicit theme choice across pages.
+// Light mode is the default. Persist the visitor's choice across all pages.
 const themeToggle = document.getElementById("themeToggle");
 const root = document.documentElement;
-let savedTheme = null;
-try { savedTheme = localStorage.getItem("eran-portfolio-theme"); } catch (_) {}
-if (savedTheme === "dark") root.setAttribute("data-theme", "dark");
+const themeKey = "eran-portfolio-theme";
+let savedTheme = "light";
+try { savedTheme = localStorage.getItem(themeKey) || "light"; } catch (_) {}
+root.setAttribute("data-theme", savedTheme === "dark" ? "dark" : "light");
 
 function updateThemeButton() {
   if (!themeToggle) return;
   const isDark = root.getAttribute("data-theme") === "dark";
+  themeToggle.innerHTML = '<span class="theme-icon" aria-hidden="true">' + (isDark ? '☾' : '☀') + '</span>';
   themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
   themeToggle.setAttribute("title", isDark ? "Switch to light mode" : "Switch to dark mode");
-  themeToggle.innerHTML = isDark
-    ? '<span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Light mode</span>'
-    : '<span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark mode</span>';
 }
+
 updateThemeButton();
 if (themeToggle) {
   themeToggle.addEventListener("click", () => {
-    const isDark = root.getAttribute("data-theme") !== "dark";
-    if (isDark) root.setAttribute("data-theme", "dark");
-    else root.removeAttribute("data-theme");
-    try { localStorage.setItem("eran-portfolio-theme", isDark ? "dark" : "light"); } catch (_) {}
+    const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", nextTheme);
+    try { localStorage.setItem(themeKey, nextTheme); } catch (_) {}
     updateThemeButton();
   });
 }
