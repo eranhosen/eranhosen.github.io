@@ -79,3 +79,20 @@
 
 /* Bounded portrait flight: animate transform only, never let the clone expand. */
 .portrait-flight{display:block!important;max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;box-sizing:border-box!important;overflow:hidden!important;will-change:transform!important}
+
+
+/* Expanded reference-style footer shared by every portfolio page */
+.site-footer-expanded{display:block;min-height:0;padding:58px max(5vw,24px) 22px;background:var(--panel);border-top:1px solid var(--line);color:var(--muted);font:inherit;letter-spacing:normal}
+.footer-main{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.55fr 1fr 1fr 1fr;gap:42px;padding-bottom:42px}
+.footer-identity h2{margin:16px 0 8px;color:var(--text);font:700 1.35rem/1.2 var(--display);letter-spacing:-.03em}
+.footer-identity p{margin:0 0 24px;color:var(--muted);font-size:.88rem;line-height:1.75}
+.footer-logo{display:inline-flex;width:46px;height:46px;align-items:center;justify-content:center;border:1px solid var(--teal);border-radius:50%;text-decoration:none;color:var(--teal)}
+.footer-logo .brand-mark{font:700 .9rem var(--mono)}
+.footer-identity h3,.footer-column h3{margin:0 0 16px;color:var(--text);font:600 .92rem var(--display);letter-spacing:0}
+.footer-social{display:flex;flex-wrap:wrap;gap:16px}
+.footer-social a,.footer-column a,.footer-bottom a{color:var(--muted);font-size:.84rem;text-decoration:none;transition:color .2s ease}
+.footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.footer-column a:hover,.footer-social a:hover,.footer-bottom a:hover{color:var(--teal)}
+.footer-bottom{max-width:1240px;margin:0 auto;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--dim);font-size:.76rem}
+@media(max-width:760px){.footer-main{grid-template-columns:1fr 1fr;gap:32px 22px}.footer-identity{grid-column:1/-1}}
+@media(max-width:440px){.site-footer-expanded{padding:42px 22px 20px}.footer-main{gap:28px 16px}.footer-bottom{align-items:flex-start;flex-direction:column}}
