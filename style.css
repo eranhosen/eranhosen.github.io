@@ -165,3 +165,10 @@ h1,h2,h3,h4,h5,h6,.section-title,.page-title{font-family:var(--display)}
 :root[data-theme="dark"] .site-nav>a:hover,
 :root[data-theme="dark"] .site-nav>a:focus-visible,
 :root[data-theme="dark"] .site-nav>a:active{color:#000!important;background:#fff padding-box,linear-gradient(120deg,#56a6ff,#52d2c2,#8b91ff) border-box!important;border:1px solid transparent!important;box-shadow:0 7px 20px rgba(0,0,0,.28)!important}
+
+
+/* Default navigation label contrast by theme; hover palette remains unchanged. */
+:root:not([data-theme="dark"]) .site-nav>a,
+:root:not([data-theme="dark"]) .site-nav .nav-contact{color:#000!important}
+:root[data-theme="dark"] .site-nav>a,
+:root[data-theme="dark"] .site-nav .nav-contact{color:#fff!important}
