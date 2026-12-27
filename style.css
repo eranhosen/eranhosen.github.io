@@ -434,3 +434,25 @@ a:hover,a:focus-visible{color:var(--theme-accent)}
 :root:not([data-theme="dark"]) .footer-back-top .backtop-arrow{stroke:#000}
 :root[data-theme="dark"] .site-nav .nav-contact-icon{color:#f5f8fc}
 :root:not([data-theme="dark"]) .site-nav .nav-contact-icon{color:#080d16}
+
+
+/* LIGHT MODE: soft sky-blue gridlines with a restrained luminous shadow. */
+:root:not([data-theme="dark"]) body{
+ background-color:#f8fbff;
+ background-image:
+  linear-gradient(rgba(119,190,244,.22) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(119,190,244,.22) 1px,transparent 1px),
+  linear-gradient(rgba(165,213,250,.10) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(165,213,250,.10) 1px,transparent 1px),
+  radial-gradient(ellipse at 50% 8%,rgba(137,202,250,.20),transparent 65%);
+ background-size:36px 36px,36px 36px,9px 9px,9px 9px,100% 680px;
+ background-repeat:repeat,repeat,repeat,repeat,no-repeat;
+ background-attachment:fixed,fixed,fixed,fixed,scroll;
+ box-shadow:inset 0 0 110px rgba(121,190,242,.09);
+}
+:root[data-theme="dark"] body{
+ background-color:#05070b;
+ background-image:radial-gradient(ellipse at 50% 0%,rgba(104,204,255,.055),transparent 60%);
+ background-size:100% 620px;background-repeat:no-repeat;background-attachment:scroll;
+ box-shadow:none;
+}
