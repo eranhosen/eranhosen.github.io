@@ -240,3 +240,10 @@ h1,h2,h3,h4,h5,h6,.section-title,.page-title{font-family:var(--display)}
 /* Give the paired mail and phone contact mark enough horizontal room. */
 .site-nav .nav-contact-icon>svg{width:25px;height:21px}
 @media(max-width:980px){.site-nav .nav-contact-icon>svg{width:23px;height:20px}}
+
+/* Separate mail and phone glyphs for a clean, readable Contact control. */
+.site-nav .nav-contact-icon{width:42px;height:42px;min-width:42px}
+.site-nav .nav-contact-icon .contact-icon-pair{display:flex;align-items:center;justify-content:center;gap:4px;width:30px;height:22px}
+.site-nav .nav-contact-icon .contact-icon-pair svg{display:block;width:13px;height:16px;flex:0 0 13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.site-nav .nav-contact-icon .contact-icon-pair .contact-phone-icon{width:13px;height:16px}
+@media(max-width:980px){.site-nav .nav-contact-icon{width:auto;height:auto;min-width:0}.site-nav .nav-contact-icon .contact-icon-pair{width:27px;height:20px;gap:4px}.site-nav .nav-contact-icon .contact-icon-pair svg{width:12px;height:15px;flex-basis:12px}}
