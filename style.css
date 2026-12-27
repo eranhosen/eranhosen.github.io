@@ -236,3 +236,7 @@ h1,h2,h3,h4,h5,h6,.section-title,.page-title{font-family:var(--display)}
 .site-nav .nav-contact-icon:hover,.site-nav .nav-contact-icon:focus-visible{background:var(--panel);border-color:var(--teal);transform:translateY(-1px)}
 .site-nav .nav-contact-icon:hover .nav-contact-tooltip,.site-nav .nav-contact-icon:focus-visible .nav-contact-tooltip{opacity:1;visibility:visible;transform:translate(-50%,0)}
 @media(max-width:980px){.site-nav .nav-contact-icon{width:auto;height:auto;min-width:0;padding:10px 0!important;margin:0;border:0;border-radius:0;justify-content:flex-start;gap:9px}.site-nav .nav-contact-icon>svg{width:18px;height:18px}.site-nav .nav-contact-icon .nav-contact-tooltip{position:static;transform:none;margin:0;padding:0;background:transparent;color:inherit!important;opacity:1;visibility:visible;pointer-events:auto;font:inherit}}
+
+/* Give the paired mail and phone contact mark enough horizontal room. */
+.site-nav .nav-contact-icon>svg{width:25px;height:21px}
+@media(max-width:980px){.site-nav .nav-contact-icon>svg{width:23px;height:20px}}
