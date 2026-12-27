@@ -227,3 +227,12 @@ h1,h2,h3,h4,h5,h6,.section-title,.page-title{font-family:var(--display)}
 @keyframes backtop-scroll-bob{from{translate:0 0}to{translate:0 -2px}}
 @media(prefers-reduced-motion:reduce){.footer-back-top.is-scrolling-down{animation:none}}
 @media(max-width:620px){.footer-back-top{width:38px;height:38px;right:16px;bottom:17px}.footer-back-top::before{inset:-5px;padding:4px}}
+
+
+/* Icon-only Contact navigation link with an accessible hover/focus label. */
+.site-nav .nav-contact-icon{position:relative;width:38px;height:38px;min-width:38px;padding:0!important;margin-left:2px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%;text-decoration:none;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.site-nav .nav-contact-icon>svg{width:19px;height:19px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.site-nav .nav-contact-icon .nav-contact-tooltip{position:absolute;left:50%;top:calc(100% + 11px);z-index:100;transform:translate(-50%,-4px);margin:0;padding:6px 10px;border-radius:6px;background:var(--text);color:var(--bg)!important;font:500 .72rem/1.2 var(--sans);letter-spacing:.01em;white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
+.site-nav .nav-contact-icon:hover,.site-nav .nav-contact-icon:focus-visible{background:var(--panel);border-color:var(--teal);transform:translateY(-1px)}
+.site-nav .nav-contact-icon:hover .nav-contact-tooltip,.site-nav .nav-contact-icon:focus-visible .nav-contact-tooltip{opacity:1;visibility:visible;transform:translate(-50%,0)}
+@media(max-width:980px){.site-nav .nav-contact-icon{width:auto;height:auto;min-width:0;padding:10px 0!important;margin:0;border:0;border-radius:0;justify-content:flex-start;gap:9px}.site-nav .nav-contact-icon>svg{width:18px;height:18px}.site-nav .nav-contact-icon .nav-contact-tooltip{position:static;transform:none;margin:0;padding:0;background:transparent;color:inherit!important;opacity:1;visibility:visible;pointer-events:auto;font:inherit}}
