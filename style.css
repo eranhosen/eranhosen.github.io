@@ -192,3 +192,28 @@ h1,h2,h3,h4,h5,h6,.section-title,.page-title{font-family:var(--display)}
 .footer-back-top:focus-visible{outline:3px solid var(--teal);outline-offset:5px}
 @media(max-width:620px){.footer-back-top{width:48px;height:48px;right:17px;bottom:18px}}
 @media(prefers-reduced-motion:reduce){.footer-back-top{transition:none}}
+
+
+/* Corrected back-to-top: progress ring surrounds the button, arrow remains centered inside. */
+.footer-back-top{
+  position:fixed;width:48px;height:48px;right:28px;bottom:28px;
+  display:flex;align-items:center;justify-content:center;
+  border:0;border-radius:50%;background:#fff;color:#000;
+  box-shadow:0 5px 18px rgba(20,54,91,.22);
+  isolation:isolate;overflow:visible;
+}
+.footer-back-top::before{
+  content:"";position:absolute;inset:-5px;border-radius:50%;padding:3px;
+  background:conic-gradient(from -90deg,#1769c2 calc(var(--scroll-progress,0)*100%),rgba(23,105,194,.18) 0);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  pointer-events:none;z-index:0;
+}
+.footer-back-top .backtop-arrow{position:relative;z-index:1;width:22px;height:22px;
+  display:block;fill:none;stroke:#000;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+:root[data-theme="dark"] .footer-back-top{background:#fff;color:#000;box-shadow:0 5px 20px rgba(0,0,0,.35)}
+:root[data-theme="dark"] .footer-back-top::before{background:conic-gradient(from -90deg,#55c7ff calc(var(--scroll-progress,0)*100%),rgba(85,199,255,.2) 0)}
+:root:not([data-theme="dark"]) .footer-back-top::before{background:conic-gradient(from -90deg,#1769c2 calc(var(--scroll-progress,0)*100%),rgba(23,105,194,.18) 0)}
+.footer-back-top:hover{background:#fff;color:#000;transform:translateY(-2px) scale(1.04)}
+.footer-back-top.is-visible{transform:translateY(0) scale(1)}
+@media(max-width:620px){.footer-back-top{width:44px;height:44px;right:17px;bottom:18px}}
