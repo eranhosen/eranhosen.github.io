@@ -3,17 +3,21 @@
   const button = document.querySelector(".footer-back-top");
   if (!button) return;
   let scheduled = false;
+  let lastScrollY = window.scrollY;
   function updateBackToTop() {
     scheduled = false;
     const root = document.documentElement;
+    const currentScrollY = window.scrollY;
     const maxScroll = Math.max(1, root.scrollHeight - window.innerHeight);
-    const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    const progress = Math.min(1, Math.max(0, currentScrollY / maxScroll));
     button.style.setProperty("--scroll-progress", String(progress));
-    const visible = window.scrollY > 280;
+    const visible = currentScrollY > 280;
     button.classList.toggle("is-visible", visible);
+    button.classList.toggle("is-scrolling-down", visible && currentScrollY > lastScrollY + 1);
     button.setAttribute("aria-hidden", String(!visible));
     button.tabIndex = visible ? 0 : -1;
     button.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
+    lastScrollY = currentScrollY;
   }
   function scheduleUpdate() {
     if (!scheduled) { scheduled = true; window.requestAnimationFrame(updateBackToTop); }
