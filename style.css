@@ -276,3 +276,29 @@ h1,h2,h3,h4,h5,h6,.section-title,.page-title{font-family:var(--display)}
   .signal-strip { width: 100%; max-width: 100%; overflow: hidden; }
   .footer-main, .footer-bottom { width: 100%; max-width: 100%; }
 }
+
+
+/* Mobile menu: keep the dropdown opaque in both themes and above page content. */
+@media (max-width: 980px) {
+  .site-header { position: sticky; z-index: 1100; }
+  .site-header .site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-height: min(80vh, 620px);
+    overflow-y: auto;
+    background: var(--panel) !important;
+    opacity: 1 !important;
+    box-shadow: 0 16px 28px rgba(0,0,0,.22);
+    border-bottom: 1px solid var(--line);
+    z-index: 1101;
+    isolation: isolate;
+  }
+  .site-header .site-nav.open { display: flex; }
+  .site-header .site-nav > a {
+    background-color: transparent;
+    color: var(--text);
+  }
+}
