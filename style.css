@@ -371,3 +371,66 @@ body{width:100%;max-width:100%;min-width:0;margin-left:0;margin-right:0;overflow
   .footer-main,.footer-bottom{width:100%;max-width:100%;min-width:0}
   img,video,iframe,svg{max-width:100%}
 }
+
+
+/* SITE-WIDE BLUE / BLACK LIGHT THEME AND BLACK / WHITE DARK THEME */
+:root{
+ color-scheme:light;
+ --bg:#f7f9fc;--bg2:#edf2f8;--panel:#ffffff;--panel2:#f1f5fa;
+ --text:#080d16;--muted:#252f3d;--dim:#465365;--line:rgba(15,35,65,.17);
+ --teal:#1456c0;--mint:#1456c0;--blue:#1456c0;
+ --theme-accent:#1456c0;--theme-shadow:rgba(12,42,86,.10);
+}
+:root[data-theme="dark"]{
+ color-scheme:dark;
+ --bg:#05070b;--bg2:#0a0e14;--panel:#0d1118;--panel2:#121923;
+ --text:#f5f8fc;--muted:#e0e7f0;--dim:#aeb9c8;--line:rgba(225,237,255,.16);
+ --teal:#68ccff;--mint:#68ccff;--blue:#68ccff;
+ --theme-accent:#68ccff;--theme-shadow:rgba(0,0,0,.48);
+}
+html,body{background-color:var(--bg);color:var(--text)}
+body{background-image:linear-gradient(rgba(20,86,192,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(20,86,192,.055) 1px,transparent 1px),radial-gradient(ellipse at 50% 0%,rgba(20,86,192,.075),transparent 62%);background-size:32px 32px,32px 32px,100% 620px;background-repeat:repeat,repeat,no-repeat;background-attachment:fixed,fixed,scroll}
+:root[data-theme="dark"] body{background-image:radial-gradient(ellipse at 50% 0%,rgba(104,204,255,.055),transparent 60%);background-size:100% 620px;background-repeat:no-repeat;background-attachment:scroll}
+body,h1,h2,h3,h4,h5,h6,p,li,dt,dd,label,small,strong,b,blockquote,figcaption{color:var(--text)}
+:root:not([data-theme="dark"]) .muted-heading,:root:not([data-theme="dark"]) .hero-lede,:root:not([data-theme="dark"]) .about-main p,:root:not([data-theme="dark"]) .project-content p,:root:not([data-theme="dark"]) .toolkit-item p,:root:not([data-theme="dark"]) .experience-card p,:root:not([data-theme="dark"]) .heading-note,:root:not([data-theme="dark"]) .section-footnote{color:#252f3d}
+:root[data-theme="dark"] .muted-heading,:root[data-theme="dark"] .hero-lede,:root[data-theme="dark"] .about-main p,:root[data-theme="dark"] .project-content p,:root[data-theme="dark"] .toolkit-item p,:root[data-theme="dark"] .experience-card p,:root[data-theme="dark"] .heading-note,:root[data-theme="dark"] .section-footnote{color:#e0e7f0}
+.eyebrow,.status-dot,.project-index,.fact-label,.experience-date,.recognition-line span,.recognition-line b,.toolkit-number,.contact-panel a span,.nav-contact span,.button span,.gradient-text,.pill,.experience-org{color:var(--theme-accent)!important}
+.gradient-text{background:none!important;-webkit-text-fill-color:var(--theme-accent)!important;color:var(--theme-accent)!important}
+a:hover,a:focus-visible{color:var(--theme-accent)}
+.button-primary{background:var(--theme-accent);border-color:var(--theme-accent);color:#fff}
+.button-primary span{color:inherit!important}
+:root[data-theme="dark"] .button-primary{color:#05070b}
+:root[data-theme="dark"] .button-primary span{color:#05070b!important}
+.site-header{background:color-mix(in srgb,var(--bg) 94%,transparent);border-color:var(--line)}
+.site-nav>a,.site-nav .nav-contact{color:var(--text)}
+.site-nav>a:hover,.site-nav>a:focus-visible,.site-nav>a:active{color:var(--theme-accent)!important}
+:root:not([data-theme="dark"]) .site-nav>a:hover,:root:not([data-theme="dark"]) .site-nav>a:focus-visible,:root:not([data-theme="dark"]) .site-nav>a:active{background:#e8f1ff padding-box,linear-gradient(120deg,#1456c0,#6ba9ff) border-box!important}
+:root[data-theme="dark"] .site-nav>a:hover,:root[data-theme="dark"] .site-nav>a:focus-visible,:root[data-theme="dark"] .site-nav>a:active{background:#111b27 padding-box,linear-gradient(120deg,#68ccff,#b3eaff) border-box!important}
+.signal-strip,.fact-card,.experience-card,.contact-panel,.next-step{background:var(--panel)!important;border-color:var(--line)}
+.next-step{background:linear-gradient(120deg,var(--panel),var(--bg2))!important}
+.tag-row span{color:var(--muted);background:var(--panel2);border-color:var(--line)}
+.project-visual{background:var(--panel2);border-color:var(--line)}
+.art-core{background:var(--panel);border-color:var(--theme-accent);box-shadow:0 0 55px var(--theme-shadow)}
+.core-label,.art-cross,.atom{color:var(--theme-accent)}
+.art-orbit,.orbit-b{border-color:color-mix(in srgb,var(--theme-accent) 28%,transparent)}
+.atom,.status-dot{background:var(--theme-accent);box-shadow:0 0 14px color-mix(in srgb,var(--theme-accent) 45%,transparent)}
+.site-footer{color:var(--muted);border-color:var(--line)}
+.site-footer>a:last-child{color:var(--text)}
+:root[data-theme="dark"] .site-footer-expanded{background:#05070b}
+:root:not([data-theme="dark"]) .site-footer-expanded{background:#080d16}
+:root:not([data-theme="dark"]) .welcome-dialog{border-color:#1456c0}
+:root:not([data-theme="dark"]) .welcome-copy h2{color:#1456c0}
+:root[data-theme="dark"] .welcome-dialog{background:#0d1118;color:#f5f8fc;border-color:#68ccff}
+:root[data-theme="dark"] .welcome-copy h2{color:#68ccff}
+:root[data-theme="dark"] .welcome-copy p{color:#f5f8fc}
+:root[data-theme="dark"] .welcome-close{color:#f5f8fc}
+:root[data-theme="dark"] .menu-toggle{color:#f5f8fc}
+:root[data-theme="dark"] .site-header .site-nav{background:#0d1118!important}
+:root:not([data-theme="dark"]) .site-header .site-nav{background:#fff!important}
+.footer-back-top::before{background:conic-gradient(from -90deg,var(--theme-accent) calc(var(--scroll-progress,0)*100%),color-mix(in srgb,var(--theme-accent) 20%,transparent) 0)!important}
+:root[data-theme="dark"] .footer-back-top::before{background:conic-gradient(from -90deg,#68ccff calc(var(--scroll-progress,0)*100%),rgba(104,204,255,.2) 0)!important}
+:root:not([data-theme="dark"]) .footer-back-top::before{background:conic-gradient(from -90deg,#1456c0 calc(var(--scroll-progress,0)*100%),rgba(20,86,192,.18) 0)!important}
+:root[data-theme="dark"] .footer-back-top .backtop-arrow{stroke:#000}
+:root:not([data-theme="dark"]) .footer-back-top .backtop-arrow{stroke:#000}
+:root[data-theme="dark"] .site-nav .nav-contact-icon{color:#f5f8fc}
+:root:not([data-theme="dark"]) .site-nav .nav-contact-icon{color:#080d16}
