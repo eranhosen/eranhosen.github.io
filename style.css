@@ -334,3 +334,11 @@ h1,h2,h3,h4,h5,h6,.section-title,.page-title{font-family:var(--display)}
 .welcome-close:hover,.welcome-close:focus-visible{background:#eaf1fc;outline:2px solid #286bd6;outline-offset:1px}
 @media(max-width:520px){.welcome-overlay{padding:18px}.welcome-dialog{gap:13px;padding:27px 42px 25px 18px}.welcome-alert{flex-basis:40px;width:40px;height:40px;font-size:27px}.welcome-copy h2{font-size:1.25rem}.welcome-copy p{font-size:.96rem;line-height:1.55}}
 @media(prefers-reduced-motion:reduce){.welcome-overlay,.welcome-dialog{transition:none}}
+
+
+/* Welcome heading refinement: centered, bold blue title. */
+.welcome-dialog{display:block;padding:30px 54px 30px 28px}
+.welcome-alert{position:absolute;left:24px;top:24px}
+.welcome-copy h2{color:#1764c0;text-align:center;font-weight:800;margin:0 0 14px}
+.welcome-copy p{text-align:left}
+@media(max-width:520px){.welcome-dialog{padding:27px 42px 25px 18px}.welcome-alert{left:16px;top:18px}.welcome-copy h2{margin-bottom:12px}}
