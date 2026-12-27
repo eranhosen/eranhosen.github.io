@@ -320,3 +320,17 @@ h1,h2,h3,h4,h5,h6,.section-title,.page-title{font-family:var(--display)}
   .section-wrap { width: calc(100vw - 36px) !important; max-width: none !important; min-width: 0 !important; margin-left: 18px !important; margin-right: 18px !important; }
   .site-footer-expanded { box-sizing: border-box !important; }
 }
+
+
+/* First-visit welcome notice */
+.welcome-overlay{position:fixed;inset:0;z-index:5000;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(5,14,27,.42);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease,visibility .28s ease;box-sizing:border-box}
+.welcome-overlay.is-visible{opacity:1;visibility:visible;pointer-events:auto}
+.welcome-dialog{position:relative;display:flex;align-items:center;gap:18px;width:min(560px,100%);padding:30px 54px 30px 28px;background:#fff;color:#172033;border:2px solid #286bd6;border-radius:8px;box-shadow:0 18px 55px rgba(0,0,0,.28);box-sizing:border-box;transform:translateY(10px);transition:transform .28s ease}
+.welcome-overlay.is-visible .welcome-dialog{transform:translateY(0)}
+.welcome-alert{flex:0 0 48px;width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:2px solid #dc3434;border-radius:50%;color:#dc3434;font:700 31px/1 Georgia,serif}
+.welcome-copy h2{margin:0 0 8px;color:#14233b;font:700 1.45rem/1.2 Georgia,serif}
+.welcome-copy p{margin:0;color:#202a39;font:400 1rem/1.65 Cambria,Georgia,serif}
+.welcome-close{position:absolute;top:8px;right:10px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:transparent;color:#26354a;font:400 29px/1 Arial,sans-serif;cursor:pointer}
+.welcome-close:hover,.welcome-close:focus-visible{background:#eaf1fc;outline:2px solid #286bd6;outline-offset:1px}
+@media(max-width:520px){.welcome-overlay{padding:18px}.welcome-dialog{gap:13px;padding:27px 42px 25px 18px}.welcome-alert{flex-basis:40px;width:40px;height:40px;font-size:27px}.welcome-copy h2{font-size:1.25rem}.welcome-copy p{font-size:.96rem;line-height:1.55}}
+@media(prefers-reduced-motion:reduce){.welcome-overlay,.welcome-dialog{transition:none}}

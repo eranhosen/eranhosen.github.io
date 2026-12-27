@@ -1,3 +1,22 @@
+/* First-visit welcome notice: once per browser tab session, auto-dismiss after 8 seconds. */
+(function(){
+  const overlay=document.getElementById("welcomeOverlay");
+  if(!overlay) return;
+  let alreadyShown=false;
+  try{alreadyShown=sessionStorage.getItem("eran-welcome-shown")==="1";}catch(e){}
+  if(alreadyShown) return;
+  try{sessionStorage.setItem("eran-welcome-shown","1");}catch(e){}
+  const closeButton=document.getElementById("welcomeClose");
+  let timer;
+  const close=()=>{overlay.classList.remove("is-visible");overlay.setAttribute("aria-hidden","true");if(timer) clearTimeout(timer);document.removeEventListener("keydown",onKeydown);};
+  const onKeydown=(event)=>{if(event.key==="Escape") close();};
+  closeButton.addEventListener("click",close);
+  overlay.addEventListener("click",(event)=>{if(event.target===overlay) close();});
+  document.addEventListener("keydown",onKeydown);
+  requestAnimationFrame(()=>{overlay.classList.add("is-visible");overlay.setAttribute("aria-hidden","false");});
+  timer=setTimeout(close,8000);
+})();
+
 // Back-to-top button with a progress border that wraps the arrow itself.
 (() => {
   const button = document.querySelector(".footer-back-top");

@@ -41,9 +41,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=viewportwidth20261227b">
-  <script src="script.js?v=20261227b" defer></script>
+  <script src="script.js?v=welcomemodal20261227c" defer></script>
 </head>
 <body>
+  <div class="welcome-overlay" id="welcomeOverlay" aria-hidden="true">
+    <section class="welcome-dialog" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" aria-describedby="welcomeMessage">
+      <button class="welcome-close" id="welcomeClose" type="button" aria-label="Close welcome message">&times;</button>
+      <span class="welcome-alert" aria-hidden="true">!</span>
+      <div class="welcome-copy">
+        <h2 id="welcomeTitle">Welcome!</h2>
+        <p id="welcomeMessage">This portfolio is currently under development. You are welcome to explore the available sections. Thank you for visiting!</p>
+      </div>
+    </section>
+  </div>
+
   <div class="ambient ambient-one" aria-hidden="true"></div>
   <div class="ambient ambient-two" aria-hidden="true"></div>
   <header class="site-header" id="top"><a class="brand" href="index.html" aria-label="Eran Hosen home"><span class="brand-mark">EH</span><img class="brand-portrait" src="WhatsApp%20Image%202026-12-23%20at%2012.05.08%20PM.jpeg" alt=""></a><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button><nav class="site-nav" id="siteNav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About Me</a><a href="education.html">Education</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="cv.html">CV</a><a href="protocols.html">Lab Protocols</a><a href="resources.html">Resources &amp; Tools</a><a href="teaching.html">Teaching</a><a href="gallery.html">Gallery</a><a href="contact.html" class="nav-contact nav-contact-icon" aria-label="Contact" title="Contact"><svg class="contact-person-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.7-3.8 3.4-6 7.5-6s6.8 2.2 7.5 6"/></svg><span class="nav-contact-tooltip" aria-hidden="true">Contact</span></a></nav><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span class="theme-icon" aria-hidden="true">☀</span></button></header>
