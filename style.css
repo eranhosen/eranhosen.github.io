@@ -302,3 +302,11 @@ h1,h2,h3,h4,h5,h6,.section-title,.page-title{font-family:var(--display)}
     color: var(--text);
   }
 }
+
+
+/* Prevent off-canvas decorative elements from widening the mobile document. */
+@media (max-width: 760px) {
+  html { overflow-x: clip !important; }
+  body { overflow-x: clip !important; }
+  .ambient-one, .ambient-two { pointer-events: none; }
+}
