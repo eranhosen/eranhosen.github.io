@@ -172,3 +172,23 @@ h1,h2,h3,h4,h5,h6,.section-title,.page-title{font-family:var(--display)}
 :root:not([data-theme="dark"]) .site-nav .nav-contact{color:#000!important}
 :root[data-theme="dark"] .site-nav>a,
 :root[data-theme="dark"] .site-nav .nav-contact{color:#fff!important}
+
+
+/* Circular scroll-progress back-to-top control inspired by the reference. */
+.footer-back-top{position:fixed;right:28px;bottom:28px;z-index:1000;width:54px;height:54px;display:flex;align-items:center;justify-content:center;border-radius:50%;text-decoration:none;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(12px) scale(.92);transition:opacity .22s ease,visibility .22s ease,transform .22s ease,box-shadow .2s ease}
+.footer-back-top.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1)}
+.footer-back-top .backtop-progress{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.footer-back-top .backtop-progress circle{fill:none;stroke-width:2.8}
+.footer-back-top .backtop-track{stroke:rgba(80,110,145,.22)}
+.footer-back-top .backtop-value{stroke:#1686e8;stroke-linecap:round;transition:stroke-dashoffset .08s linear}
+.footer-back-top .backtop-arrow{position:relative;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+:root:not([data-theme="dark"]) .footer-back-top{background:#fff;color:#101820;box-shadow:0 5px 18px rgba(20,54,91,.2)}
+:root:not([data-theme="dark"]) .footer-back-top .backtop-value{stroke:#1769c2}
+:root:not([data-theme="dark"]) .footer-back-top .backtop-track{stroke:rgba(23,105,194,.18)}
+:root[data-theme="dark"] .footer-back-top{background:#fff;color:#000;box-shadow:0 5px 20px rgba(0,0,0,.35)}
+:root[data-theme="dark"] .footer-back-top .backtop-value{stroke:#55c7ff}
+:root[data-theme="dark"] .footer-back-top .backtop-track{stroke:rgba(85,199,255,.2)}
+.footer-back-top:hover{box-shadow:0 8px 24px rgba(20,54,91,.3);transform:translateY(-2px) scale(1.04)}
+.footer-back-top:focus-visible{outline:3px solid var(--teal);outline-offset:5px}
+@media(max-width:620px){.footer-back-top{width:48px;height:48px;right:17px;bottom:18px}}
+@media(prefers-reduced-motion:reduce){.footer-back-top{transition:none}}

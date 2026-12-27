@@ -1,21 +1,39 @@
-// Floating back-to-top control: hidden at the top, shown after meaningful scroll.
+// Floating back-to-top control with live page-progress ring and one-click smooth return.
 (() => {
   const button = document.querySelector(".footer-back-top");
   if (!button) return;
+  const ring = button.querySelector(".backtop-value");
+  const radius = 21;
+  const circumference = 2 * Math.PI * radius;
+  if (ring) {
+    ring.style.strokeDasharray = String(circumference);
+    ring.style.strokeDashoffset = String(circumference);
+  }
   let scheduled = false;
   function updateBackToTop() {
     scheduled = false;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    button.style.setProperty("--scroll-progress", String(progress));
+    if (ring) ring.style.strokeDashoffset = String(circumference * (1 - progress));
     const visible = window.scrollY > 280;
     button.classList.toggle("is-visible", visible);
     button.setAttribute("aria-hidden", String(!visible));
     button.tabIndex = visible ? 0 : -1;
+    button.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
   }
-  window.addEventListener("scroll", () => {
+  function scheduleUpdate() {
     if (!scheduled) {
       scheduled = true;
       window.requestAnimationFrame(updateBackToTop);
     }
-  }, { passive: true });
+  }
+  window.addEventListener("scroll", scheduleUpdate, { passive: true });
+  window.addEventListener("resize", scheduleUpdate);
+  button.addEventListener("click", (event) => {
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
   updateBackToTop();
 })();
 
