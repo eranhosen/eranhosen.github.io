@@ -342,3 +342,10 @@ h1,h2,h3,h4,h5,h6,.section-title,.page-title{font-family:var(--display)}
 .welcome-copy h2{color:#1764c0;text-align:center;font-weight:800;margin:0 0 14px}
 .welcome-copy p{text-align:left}
 @media(max-width:520px){.welcome-dialog{padding:27px 42px 25px 18px}.welcome-alert{left:16px;top:18px}.welcome-copy h2{margin-bottom:12px}}
+
+
+/* Precisely center the Welcome title across the entire popup width. */
+.welcome-dialog{position:relative;padding-top:68px}
+.welcome-copy h2{position:absolute;top:22px;left:0;right:0;width:100%;margin:0;text-align:center;font-weight:800;color:#1764c0;box-sizing:border-box}
+.welcome-copy p{margin:0;text-align:left}
+@media(max-width:520px){.welcome-dialog{padding-top:64px}.welcome-copy h2{top:20px}}
