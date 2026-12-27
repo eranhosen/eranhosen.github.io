@@ -349,3 +349,19 @@ h1,h2,h3,h4,h5,h6,.section-title,.page-title{font-family:var(--display)}
 .welcome-copy h2{position:absolute;top:22px;left:0;right:0;width:100%;margin:0;text-align:center;font-weight:800;color:#1764c0;box-sizing:border-box}
 .welcome-copy p{margin:0;text-align:left}
 @media(max-width:520px){.welcome-dialog{padding-top:64px}.welcome-copy h2{top:20px}}
+
+
+/* Mobile welcome dialog: keep the complete popup inside the visible phone viewport. */
+.welcome-overlay{box-sizing:border-box;width:100%;max-width:100%;}
+.welcome-dialog{box-sizing:border-box;min-width:0;max-width:100%;}
+.welcome-copy{box-sizing:border-box;min-width:0;width:100%;max-width:100%;}
+.welcome-copy p{max-width:100%;overflow-wrap:anywhere;word-break:normal;}
+@media(max-width:520px){
+  .welcome-overlay{width:100%;max-width:100%;padding:14px;}
+  .welcome-dialog{width:100%;max-width:calc(100vw - 28px);min-width:0;margin:0;padding:64px 18px 22px;box-sizing:border-box;}
+  .welcome-alert{left:14px;top:15px;width:36px;height:36px;flex-basis:36px;font-size:25px;}
+  .welcome-copy{width:100%;min-width:0;}
+  .welcome-copy h2{top:18px;left:0;right:0;width:100%;font-size:1.2rem;}
+  .welcome-copy p{font-size: .95rem;line-height:1.5;white-space:normal;overflow-wrap:break-word;}
+  .welcome-close{top:7px;right:7px;width:32px;height:32px;}
+}
