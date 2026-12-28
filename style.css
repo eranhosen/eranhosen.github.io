@@ -587,3 +587,24 @@ a:hover,a:focus-visible{color:var(--theme-accent)}
 .signal-inner{font-family:var(--display);font-size:.92rem;font-weight:700;letter-spacing:.015em;color:var(--text)}
 .signal-inner i{width:5px;height:5px;background:linear-gradient(135deg,#2878e8,#bd70e8,#55c8f2)}
 @media(max-width:700px){.signal-inner{font-size:.86rem;gap:18px}}
+
+
+/* Soft photographic depth on all site photos except the Gallery */
+.hero-portrait-frame,
+.about-gallery,
+.research-photo,
+.footer-logo{
+  box-shadow:0 12px 30px rgba(10,25,45,.22),0 3px 9px rgba(10,25,45,.12);
+}
+.hero-portrait-frame img,
+.about-gallery img,
+.research-photo img,
+.footer-logo img{
+  filter:drop-shadow(0 4px 8px rgba(8,20,35,.16));
+}
+:root[data-theme="dark"] .hero-portrait-frame,
+:root[data-theme="dark"] .about-gallery,
+:root[data-theme="dark"] .research-photo,
+:root[data-theme="dark"] .footer-logo{
+  box-shadow:0 14px 34px rgba(0,0,0,.38),0 3px 10px rgba(0,0,0,.24);
+}
