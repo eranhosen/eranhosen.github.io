@@ -573,3 +573,11 @@ a:hover,a:focus-visible{color:var(--theme-accent)}
  .academic-stat strong{font-size:2.15rem}
  .academic-stat span{font-size:.9rem}
 }
+
+
+/* Shared blue-pink-sky gradient for all academic highlight numbers */
+.academic-stat strong{
+  background:linear-gradient(105deg,#2878e8 0%,#a85be8 48%,#55c8f2 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+}
