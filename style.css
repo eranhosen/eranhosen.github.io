@@ -508,3 +508,9 @@ a:hover,a:focus-visible{color:var(--theme-accent)}
 /* Replace research-interest glow with a clean text shadow */
 .hero-interest-typewriter{animation:none!important;filter:none!important;text-shadow:1px 2px 2px rgba(8,13,22,.22),0 1px 0 rgba(255,255,255,.45)}
 :root[data-theme="dark"] .hero-interest-typewriter{text-shadow:1px 2px 3px rgba(0,0,0,.72),0 0 1px rgba(104,204,255,.22)}
+
+
+/* Make the research-interest text shadow visible in dark mode */
+:root[data-theme="dark"] .hero-interest-typewriter{
+  text-shadow:1px 2px 3px rgba(255,255,255,.42),0 0 5px rgba(255,255,255,.20)!important;
+}
