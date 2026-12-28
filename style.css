@@ -534,3 +534,24 @@ a:hover,a:focus-visible{color:var(--theme-accent)}
   box-shadow:0 3px 12px rgba(104,204,255,.12);
 }
 @media(max-width:760px){.hero-actions .hero-cta-badge{min-height:39px;padding:7px 20px}}
+
+
+/* Distinct icon buttons for research and contact */
+.hero-actions .hero-cta-badge{gap:9px;font-weight:700}
+.hero-actions .hero-cta-icon{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:root:not([data-theme="dark"]) .hero-actions .hero-cta-research{
+  color:#124da8;background:rgba(20,86,192,.13);border-color:#1456c0;
+}
+:root:not([data-theme="dark"]) .hero-actions .hero-cta-contact{
+  color:#111827;background:rgba(17,24,39,.08);border-color:#303b4b;
+}
+:root[data-theme="dark"] .hero-actions .hero-cta-research{
+  color:#8bdcff;background:rgba(104,204,255,.14);border-color:#68ccff;
+}
+:root[data-theme="dark"] .hero-actions .hero-cta-contact{
+  color:#f1f6fc;background:rgba(225,237,255,.10);border-color:#c2d0df;
+}
+:root:not([data-theme="dark"]) .hero-actions .hero-cta-research:hover{background:rgba(20,86,192,.21)}
+:root:not([data-theme="dark"]) .hero-actions .hero-cta-contact:hover{background:rgba(17,24,39,.15)}
+:root[data-theme="dark"] .hero-actions .hero-cta-research:hover{background:rgba(104,204,255,.23)}
+:root[data-theme="dark"] .hero-actions .hero-cta-contact:hover{background:rgba(225,237,255,.17)}
