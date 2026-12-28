@@ -456,3 +456,11 @@ a:hover,a:focus-visible{color:var(--theme-accent)}
  background-size:100% 620px;background-repeat:no-repeat;background-attachment:scroll;
  box-shadow:none;
 }
+
+
+/* Homepage academic identity hierarchy */
+.hero-university{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 24px;margin:0 0 27px;border:1px solid var(--blue);border-radius:999px;background:color-mix(in srgb,var(--blue) 8%,transparent);color:var(--blue);font:600 .9rem var(--sans);letter-spacing:.025em}
+.hero h1.hero-name{font-size:clamp(3.25rem,6.5vw,5.4rem);line-height:1.04;letter-spacing:-.055em;color:var(--text);margin:0 0 13px}
+.hero-department{margin:0;color:var(--blue);font-size:1.08rem;font-weight:600;line-height:1.5;letter-spacing:.005em}
+.hero .hero-lede{margin:23px 0 29px;max-width:620px}
+@media(max-width:760px){.hero-university{min-height:39px;padding:7px 20px;margin-bottom:22px}.hero h1.hero-name{font-size:clamp(2.8rem,12vw,4.2rem)}.hero-department{font-size:1rem}.hero .hero-lede{margin:19px 0 25px}}
