@@ -514,3 +514,23 @@ a:hover,a:focus-visible{color:var(--theme-accent)}
 :root[data-theme="dark"] .hero-interest-typewriter{
   text-shadow:1px 2px 3px rgba(255,255,255,.42),0 0 5px rgba(255,255,255,.20)!important;
 }
+
+
+/* Hero call-to-action buttons match the university identity pill */
+.hero-actions .hero-cta-badge{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:42px;padding:8px 24px;border:1px solid var(--blue);
+  border-radius:999px;background:color-mix(in srgb,var(--blue) 8%,transparent);
+  color:var(--blue);font:600 .9rem var(--sans);letter-spacing:.025em;
+  text-decoration:none;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s;
+}
+.hero-actions .hero-cta-badge span{color:inherit}
+.hero-actions .hero-cta-badge:hover{
+  background:color-mix(in srgb,var(--blue) 15%,transparent);
+  border-color:var(--blue);transform:translateY(-2px);
+  box-shadow:0 3px 10px rgba(20,86,192,.12);
+}
+:root[data-theme="dark"] .hero-actions .hero-cta-badge:hover{
+  box-shadow:0 3px 12px rgba(104,204,255,.12);
+}
+@media(max-width:760px){.hero-actions .hero-cta-badge{min-height:39px;padding:7px 20px}}
