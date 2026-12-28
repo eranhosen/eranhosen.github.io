@@ -557,3 +557,19 @@ a:hover,a:focus-visible{color:var(--theme-accent)}
 :root[data-theme="dark"] .hero-actions .hero-cta-contact:hover{background:rgba(225,237,255,.17)}
 
 .hero-actions .hero-cta-research .hero-cta-icon{fill:currentColor;stroke:none}
+
+
+/* Homepage academic highlights: stronger number and label hierarchy */
+.academic-stat{align-items:center;text-align:center;gap:8px;padding:2px 20px}
+.academic-stat strong{font-family:var(--display);font-size:2.65rem;font-weight:800;line-height:1.05;letter-spacing:-.045em}
+.academic-stat:nth-child(1) strong{color:#1769c2}
+.academic-stat:nth-child(2) strong{color:#0b927d}
+.academic-stat:nth-child(3) strong{color:#a05acb}
+.academic-stat:nth-child(4) strong{color:#d47a18}
+.academic-stat span{font-size:1rem;font-weight:600;line-height:1.35;color:#111!important;max-width:190px}
+:root[data-theme="dark"] .academic-stat span{color:#fff!important}
+@media(max-width:700px){
+ .academic-stat{padding:0 10px;gap:7px}
+ .academic-stat strong{font-size:2.15rem}
+ .academic-stat span{font-size:.9rem}
+}
