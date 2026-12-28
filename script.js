@@ -171,3 +171,44 @@ if (year) year.textContent = new Date().getFullYear();
   window.addEventListener("resize", onScroll);
   checkScroll();
 })();
+
+
+// Typewriter rotation for the homepage research-interest line
+(() => {
+  const target = document.querySelector('.hero-interest-typewriter');
+  if (!target) return;
+  const interests = [
+    'Antimicrobial Resistance Research',
+    'Antimicrobial Peptide Design',
+    'Biomedical Research for Better Healthcare',
+    'Computational Drug Discovery'
+  ];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reducedMotion) { target.textContent = interests[0]; return; }
+  let item = 0, position = interests[0].length, deleting = true;
+  target.textContent = interests[0];
+  const type = () => {
+    const word = interests[item];
+    if (!deleting) {
+      position++;
+      target.textContent = word.slice(0, position);
+      if (position >= word.length) {
+        deleting = true;
+        window.setTimeout(type, 1450);
+        return;
+      }
+      window.setTimeout(type, 72);
+    } else {
+      position--;
+      target.textContent = word.slice(0, position);
+      if (position <= 0) {
+        deleting = false;
+        item = (item + 1) % interests.length;
+        window.setTimeout(type, 280);
+        return;
+      }
+      window.setTimeout(type, 34);
+    }
+  };
+  window.setTimeout(type, 1500);
+})();
