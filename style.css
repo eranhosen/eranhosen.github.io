@@ -581,3 +581,9 @@ a:hover,a:focus-visible{color:var(--theme-accent)}
   -webkit-background-clip:text;background-clip:text;
   -webkit-text-fill-color:transparent;color:transparent;
 }
+
+
+/* Refined typography for the homepage research-theme ticker */
+.signal-inner{font-family:var(--display);font-size:.92rem;font-weight:700;letter-spacing:.015em;color:var(--text)}
+.signal-inner i{width:5px;height:5px;background:linear-gradient(135deg,#2878e8,#bd70e8,#55c8f2)}
+@media(max-width:700px){.signal-inner{font-size:.86rem;gap:18px}}
