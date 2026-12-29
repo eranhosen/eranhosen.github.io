@@ -748,3 +748,33 @@ a:hover,a:focus-visible{color:var(--theme-accent)}
 @media(max-width:680px){.home-connect-section{padding-top:78px;padding-bottom:80px}.home-connect-heading{margin-bottom:36px}.home-connect-heading h2{font-size:clamp(1.9rem,8vw,2.5rem)}.home-connect-heading p{font-size:.9rem}.desktop-only{display:none}.home-connect-social-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:10px}.home-connect-social{min-height:96px;gap:10px;font-size:.82rem}.home-connect-email{padding:20px 18px}.home-connect-email>a:not(.home-connect-message){font-size:.88rem}.home-connect-email p{font-size:.86rem}}
 
 .home-connect-email-title .home-connect-handshake-icon{width:27px;height:23px;flex:0 0 27px;fill:currentColor;stroke:none;display:block}
+
+/* Standardized education cards */
+.education-grid{align-items:stretch;gap:18px}
+.education-grid .education-card{display:flex;flex-direction:column;gap:0;padding:25px 25px 23px 25px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,rgba(20,42,58,.78),rgba(12,27,41,.48));box-shadow:0 9px 26px rgba(0,0,0,.08);min-width:0}
+.education-grid .education-card:before{display:none}
+.education-card-top{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.education-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border:1px solid rgba(114,224,194,.24);border-radius:11px;background:rgba(114,224,194,.08);color:var(--teal)}
+.education-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.education-grid .education-card .card-kicker{font-size:.65rem;line-height:1.4}
+.education-grid .education-card h3{font-size:1.18rem;line-height:1.35;margin:0 0 8px}
+.education-grid .education-card .institution{margin:0 0 10px;font-size:.91rem;font-weight:650}
+.education-grid .education-card p{margin:0 0 12px;font-size:.88rem;line-height:1.7}
+.education-grid .education-card .edu-meta{margin-top:auto;padding-top:12px;font-size:.65rem;line-height:1.6;letter-spacing:.055em}
+.programme-tags{display:flex;flex-wrap:wrap;gap:7px;list-style:none;padding:0!important;margin:10px 0 14px!important}
+.programme-tags li{padding:6px 9px;border:1px solid rgba(114,224,194,.22);border-radius:20px;background:rgba(114,224,194,.07);color:var(--text);font-size:.73rem;line-height:1.35}
+.education-know-more{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;margin-top:14px;padding:9px 14px;border:1px solid var(--teal);border-radius:24px;color:var(--teal);font-size:.79rem;font-weight:750;transition:background .2s,color .2s,transform .2s}
+.education-know-more:hover{background:var(--teal);color:#082019;transform:translateY(-2px)}
+/* Statement of Interest page */
+.soi-layout{display:grid;grid-template-columns:minmax(250px,.72fr) minmax(0,1.5fr);gap:22px;align-items:start}
+.soi-programme-list{display:grid;gap:9px}
+.soi-programme{display:flex;align-items:flex-start;gap:12px;width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);text-align:left;font:600 .84rem/1.45 var(--sans);cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.soi-programme span{color:var(--teal);font:500 .68rem var(--mono);padding-top:2px}
+.soi-programme:hover,.soi-programme.active{border-color:var(--teal);background:var(--panel2)}
+.soi-programme.active{box-shadow:inset 3px 0 0 var(--teal)}
+.soi-statement{padding:27px;border:1px solid var(--line);border-radius:13px;background:var(--panel);box-shadow:0 10px 28px rgba(0,0,0,.07)}
+.soi-statement h2{font:700 clamp(1.45rem,2.8vw,2.15rem)/1.2 var(--display);margin:0 0 20px;color:var(--text)}
+.soi-statement>div p{color:var(--muted);font-size:.94rem;line-height:1.85;margin:0 0 16px}
+.soi-statement>div p:first-child{color:var(--text)}
+@media(max-width:760px){.education-grid{grid-template-columns:1fr}.education-grid .education-card{padding:21px}.soi-layout{grid-template-columns:1fr}.soi-programme-list{grid-template-columns:1fr 1fr;gap:8px}.soi-programme{font-size:.76rem;padding:11px 10px;gap:8px}.soi-statement{padding:21px}.soi-statement>div p{font-size:.88rem}}
+@media(max-width:430px){.soi-programme-list{grid-template-columns:1fr}}
