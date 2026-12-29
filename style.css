@@ -778,3 +778,17 @@ a:hover,a:focus-visible{color:var(--theme-accent)}
 .soi-statement>div p:first-child{color:var(--text)}
 @media(max-width:760px){.education-grid{grid-template-columns:1fr}.education-grid .education-card{padding:21px}.soi-layout{grid-template-columns:1fr}.soi-programme-list{grid-template-columns:1fr 1fr;gap:8px}.soi-programme{font-size:.76rem;padding:11px 10px;gap:8px}.soi-statement{padding:21px}.soi-statement>div p{font-size:.88rem}}
 @media(max-width:430px){.soi-programme-list{grid-template-columns:1fr}}
+
+/* Undergraduate academic detail links and pages */
+.undergrad-scale{margin:0 0 15px!important;padding:10px 12px;border-left:3px solid var(--teal);background:rgba(114,224,194,.07);font-size:.78rem!important;font-weight:700;color:var(--text)}
+.undergrad-detail-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.undergrad-detail-links a{display:flex;align-items:center;gap:8px;min-width:0;padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text);font-size:.78rem;font-weight:700;line-height:1.3;transition:border-color .2s,background .2s,transform .2s}
+.undergrad-detail-links a:hover{border-color:var(--teal);background:rgba(114,224,194,.09);transform:translateY(-2px)}
+.undergrad-detail-links svg{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:var(--teal);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.undergraduate-detail-page{max-width:900px;margin:0 auto;padding:30px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 10px 28px rgba(0,0,0,.06)}
+.undergraduate-detail-page h2{margin:0 0 14px}.undergraduate-detail-page h3{font-size:1.15rem;line-height:1.5;margin:16px 0}
+.detail-intro{font-size:1rem;line-height:1.75;color:var(--muted)}
+.detail-pending{margin:22px 0;padding:20px;border:1px dashed var(--line);border-radius:11px;background:var(--panel2)}
+.detail-pending strong{display:block;color:var(--text);margin-bottom:8px}.detail-pending p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.7}
+@media(max-width:760px){.undergrad-detail-links{grid-template-columns:1fr 1fr}.undergraduate-detail-page{padding:21px}}
+@media(max-width:420px){.undergrad-detail-links{grid-template-columns:1fr}}
