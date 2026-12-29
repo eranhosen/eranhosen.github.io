@@ -674,3 +674,25 @@ a:hover,a:focus-visible{color:var(--theme-accent)}
 .contact-social-grid .social-link span{display:block;width:auto;flex:1;text-align:left}
 .contact-social-grid .github-logo{color:var(--text)}
 @media(max-width:700px){.contact-social-grid .social-link{height:54px;min-height:54px;padding:9px 11px;gap:8px;font-size:.77rem}.contact-social-grid .social-brand-logo{width:22px;height:22px;flex-basis:22px}}
+
+
+/* Contact quick cards: refined typography without changing card dimensions */
+.contact-quick-card .contact-card-label{
+  font-family:var(--display);
+  font-size:.82rem;
+  font-weight:800;
+  letter-spacing:.075em;
+}
+.contact-quick-card a,
+.contact-quick-card strong{
+  font-family:var(--display);
+  font-size:.94rem;
+  font-weight:700;
+  line-height:1.38;
+  overflow-wrap:anywhere;
+}
+@media(max-width:760px){
+  .contact-quick-card .contact-card-label{font-size:.84rem}
+  .contact-quick-card a,
+  .contact-quick-card strong{font-size:.98rem}
+}
