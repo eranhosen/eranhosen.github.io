@@ -252,3 +252,20 @@ if (year) year.textContent = new Date().getFullYear();
     }
   });
 })();
+
+
+// Floating CV control: tap to reveal actions on touch devices
+document.querySelectorAll('.floating-cv-widget').forEach(widget=>{
+  const trigger=widget.querySelector('.floating-cv-trigger');
+  if(!trigger) return;
+  trigger.addEventListener('click',()=>{
+    const open=widget.classList.toggle('is-open');
+    trigger.setAttribute('aria-expanded',String(open));
+  });
+  document.addEventListener('click',event=>{
+    if(!widget.contains(event.target)){widget.classList.remove('is-open');trigger.setAttribute('aria-expanded','false');}
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){widget.classList.remove('is-open');trigger.setAttribute('aria-expanded','false');}
+  });
+});

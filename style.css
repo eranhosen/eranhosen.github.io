@@ -700,3 +700,19 @@ a:hover,a:focus-visible{color:var(--theme-accent)}
 
 /* Quick-contact row spans the same content width as the panels below */
 .contact-page-content>.contact-quick-cards{width:100%;max-width:none}
+
+
+/* Floating CV access control: fixed left-side badge with animated edge */
+.floating-cv-widget{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:1200;display:flex;align-items:center;gap:10px}
+.floating-cv-trigger{position:relative;width:58px;height:58px;border:2px solid #111;border-radius:50%;background:var(--panel);color:#111;font-family:var(--display);font-size:1.12rem;font-weight:900;letter-spacing:.02em;cursor:pointer;box-shadow:0 7px 20px rgba(0,0,0,.17);animation:cvFloat 3.2s ease-in-out infinite,cvHue 7s linear infinite;isolation:isolate}
+.floating-cv-trigger:before{content:"";position:absolute;inset:-5px;border-radius:50%;padding:3px;background:conic-gradient(from 0deg,#2878e8,#bd70e8,#55c8f2,#2878e8);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:cvSpin 4s linear infinite;z-index:-1}
+:root[data-theme="dark"] .floating-cv-trigger{color:#fff;border-color:#fff;background:#111827}
+.floating-cv-menu{display:flex;flex-direction:column;gap:7px;min-width:166px;padding:9px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.18);opacity:0;visibility:hidden;transform:translateX(-8px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
+.floating-cv-widget:hover .floating-cv-menu,.floating-cv-widget:focus-within .floating-cv-menu,.floating-cv-widget.is-open .floating-cv-menu{opacity:1;visibility:visible;transform:translateX(0)}
+.floating-cv-menu a{display:block;padding:9px 11px;border-radius:8px;color:var(--text);font-size:.78rem;font-weight:700;text-decoration:none;white-space:nowrap;background:var(--panel2)}
+.floating-cv-menu a:hover{background:var(--theme-accent);color:#fff}
+@keyframes cvFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes cvSpin{to{rotate:360deg}}
+@keyframes cvHue{0%,100%{box-shadow:0 7px 20px rgba(40,120,232,.18)}50%{box-shadow:0 7px 24px rgba(189,112,232,.38)}}
+@media(max-width:700px){.floating-cv-widget{left:9px;top:auto;bottom:90px;transform:none;gap:7px}.floating-cv-trigger{width:48px;height:48px;font-size:1rem}.floating-cv-menu{min-width:148px}.floating-cv-menu a{font-size:.72rem;padding:8px}}
+@media(prefers-reduced-motion:reduce){.floating-cv-trigger,.floating-cv-trigger:before{animation:none}}
