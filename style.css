@@ -660,3 +660,10 @@ a:hover,a:focus-visible{color:var(--theme-accent)}
 :root:not([data-theme="dark"]) .contact-message-form input,:root:not([data-theme="dark"]) .contact-message-form textarea{background:#f7f9fc}
 @media(max-width:760px){.contact-hero{padding:30px 14px 36px}.contact-page-content{padding-top:28px}.contact-quick-cards{grid-template-columns:1fr;max-width:480px;margin-bottom:22px}.contact-quick-card{padding:13px}.contact-main-grid{grid-template-columns:1fr;gap:14px}.contact-map-wrap{min-height:210px}.contact-map-wrap iframe{min-height:210px}.contact-panel{padding:17px}}
 @media(max-width:420px){.contact-form-row{grid-template-columns:1fr}.contact-title-box h1{font-size:1.85rem}.contact-social-grid{gap:7px}.social-link{font-size:.72rem;padding:8px}.profile-pending small{font-size:.54rem}}
+
+/* Contact profile buttons: centered platform marks and labels */
+.contact-social-grid .social-link{min-height:94px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:12px 8px;font-size:.82rem;font-weight:700;line-height:1.2}
+.contact-social-grid .social-brand-logo{display:block;width:27px;height:27px;flex:0 0 27px;overflow:visible}
+.contact-social-grid .social-link span{display:block;width:100%;text-align:center}
+.contact-social-grid .github-logo{color:var(--text)}
+@media(max-width:700px){.contact-social-grid .social-link{min-height:88px;font-size:.76rem;gap:7px}.contact-social-grid .social-brand-logo{width:25px;height:25px;flex-basis:25px}}
