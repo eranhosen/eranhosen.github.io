@@ -703,7 +703,7 @@ a:hover,a:focus-visible{color:var(--theme-accent)}
 
 
 /* Floating CV access control: fixed left-side badge with animated edge */
-.floating-cv-widget{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:1200;display:flex;align-items:center;gap:10px}
+.floating-cv-widget{position:fixed;left:18px;top:43%;transform:translateY(-50%);z-index:1200;display:flex;align-items:center;gap:10px}
 .floating-cv-trigger{position:relative;width:58px;height:58px;border:2px solid #111;border-radius:50%;background:var(--panel);color:#111;font-family:var(--display);font-size:1.12rem;font-weight:900;letter-spacing:.02em;cursor:pointer;box-shadow:0 7px 20px rgba(0,0,0,.17);animation:cvFloat 3.2s ease-in-out infinite,cvHue 7s linear infinite;isolation:isolate}
 .floating-cv-trigger:before{content:"";position:absolute;inset:-5px;border-radius:50%;padding:3px;background:conic-gradient(from 0deg,#2878e8,#bd70e8,#55c8f2,#2878e8);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:cvSpin 4s linear infinite;z-index:-1}
 :root[data-theme="dark"] .floating-cv-trigger{color:#fff;border-color:#fff;background:#111827}
@@ -714,5 +714,5 @@ a:hover,a:focus-visible{color:var(--theme-accent)}
 @keyframes cvFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
 @keyframes cvSpin{to{rotate:360deg}}
 @keyframes cvHue{0%,100%{box-shadow:0 7px 20px rgba(40,120,232,.18)}50%{box-shadow:0 7px 24px rgba(189,112,232,.38)}}
-@media(max-width:700px){.floating-cv-widget{left:9px;top:auto;bottom:90px;transform:none;gap:7px}.floating-cv-trigger{width:48px;height:48px;font-size:1rem}.floating-cv-menu{min-width:148px}.floating-cv-menu a{font-size:.72rem;padding:8px}}
+@media(max-width:700px){.floating-cv-widget{left:9px;top:auto;bottom:112px;transform:none;gap:7px}.floating-cv-trigger{width:48px;height:48px;font-size:1rem}.floating-cv-menu{min-width:148px}.floating-cv-menu a{font-size:.72rem;padding:8px}}
 @media(prefers-reduced-motion:reduce){.floating-cv-trigger,.floating-cv-trigger:before{animation:none}}
