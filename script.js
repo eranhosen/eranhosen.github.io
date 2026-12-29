@@ -237,6 +237,12 @@ if (year) year.textContent = new Date().getFullYear();
       form.reset();
       status.textContent = "Your message has been sent successfully. Thank you for getting in touch.";
       status.dataset.state = "success";
+      window.clearTimeout(form._successMessageTimer);
+      form._successMessageTimer = window.setTimeout(() => {
+        status.textContent = "";
+        status.hidden = true;
+        delete status.dataset.state;
+      }, 15000);
     } catch (error) {
       status.textContent = error.message || "Something went wrong. Please try again later.";
       status.dataset.state = "error";
