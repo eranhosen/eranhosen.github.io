@@ -667,3 +667,10 @@ a:hover,a:focus-visible{color:var(--theme-accent)}
 .contact-social-grid .social-link span{display:block;width:100%;text-align:center}
 .contact-social-grid .github-logo{color:var(--text)}
 @media(max-width:700px){.contact-social-grid .social-link{min-height:88px;font-size:.76rem;gap:7px}.contact-social-grid .social-brand-logo{width:25px;height:25px;flex-basis:25px}}
+
+/* Contact profile buttons: compact horizontal logo + name layout */
+.contact-social-grid .social-link{min-height:58px;height:58px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:11px;text-align:left;padding:10px 16px;font-size:.86rem;font-weight:700;line-height:1.2;white-space:nowrap}
+.contact-social-grid .social-brand-logo{display:block;width:25px;height:25px;flex:0 0 25px;overflow:visible}
+.contact-social-grid .social-link span{display:block;width:auto;flex:1;text-align:left}
+.contact-social-grid .github-logo{color:var(--text)}
+@media(max-width:700px){.contact-social-grid .social-link{height:54px;min-height:54px;padding:9px 11px;gap:8px;font-size:.77rem}.contact-social-grid .social-brand-logo{width:22px;height:22px;flex-basis:22px}}
