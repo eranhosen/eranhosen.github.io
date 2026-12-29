@@ -746,3 +746,5 @@ a:hover,a:focus-visible{color:var(--theme-accent)}
 .home-connect-social:nth-child(2) svg{stroke:#a6ce39}.home-connect-social:nth-child(3) svg{stroke:#0a66c2}.home-connect-social:nth-child(4) svg{stroke:#00a99d}
 @media(max-width:900px){.home-connect-grid{grid-template-columns:1fr;gap:18px}.home-connect-email{padding:24px}.home-connect-social-grid{grid-template-rows:repeat(2,minmax(100px,1fr))}}
 @media(max-width:680px){.home-connect-section{padding-top:78px;padding-bottom:80px}.home-connect-heading{margin-bottom:36px}.home-connect-heading h2{font-size:clamp(1.9rem,8vw,2.5rem)}.home-connect-heading p{font-size:.9rem}.desktop-only{display:none}.home-connect-social-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:10px}.home-connect-social{min-height:96px;gap:10px;font-size:.82rem}.home-connect-email{padding:20px 18px}.home-connect-email>a:not(.home-connect-message){font-size:.88rem}.home-connect-email p{font-size:.86rem}}
+
+.home-connect-email-title .home-connect-handshake-icon{width:27px;height:23px;flex:0 0 27px;fill:currentColor;stroke:none;display:block}
