@@ -212,3 +212,37 @@ if (year) year.textContent = new Date().getFullYear();
   };
   window.setTimeout(type, 1500);
 })();
+
+
+// Web3Forms contact form submission
+(() => {
+  const form = document.getElementById("contactMessageForm");
+  if (!form) return;
+  const button = form.querySelector('button[type="submit"]');
+  const status = form.querySelector(".contact-form-status");
+  if (!button || !status) return;
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (button.disabled) return;
+    const originalText = button.innerHTML;
+    button.disabled = true;
+    button.textContent = "Sending...";
+    status.hidden = false;
+    status.textContent = "Sending your message...";
+    status.dataset.state = "sending";
+    try {
+      const response = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message || "Message could not be sent. Please try again.");
+      form.reset();
+      status.textContent = "Your message has been sent successfully. Thank you for getting in touch.";
+      status.dataset.state = "success";
+    } catch (error) {
+      status.textContent = error.message || "Something went wrong. Please try again later.";
+      status.dataset.state = "error";
+    } finally {
+      button.disabled = false;
+      button.innerHTML = originalText;
+    }
+  });
+})();
