@@ -617,7 +617,7 @@ a:hover,a:focus-visible{color:var(--theme-accent)}
 .contact-title-box h1{margin:0 0 7px;font-family:var(--display);font-size:clamp(2rem,4vw,3rem);line-height:1.12;letter-spacing:-.035em;color:var(--text)}
 .contact-title-box p{margin:0;color:var(--muted);font-size:.92rem}
 .contact-page-content{padding-top:42px}
-.contact-quick-cards{display:grid;grid-template-columns:1.35fr 1fr .95fr;gap:12px;max-width:850px;margin:0 auto 32px}
+.contact-quick-cards{display:grid;grid-template-columns:1.35fr 1fr .95fr;gap:12px;width:100%;max-width:none;margin:0 auto 32px}
 .contact-quick-card{display:flex;align-items:center;gap:12px;min-width:0;padding:16px 15px;border:1px solid var(--line);border-radius:13px;background:var(--panel);box-shadow:0 8px 22px rgba(0,0,0,.08)}
 .contact-icon{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;border-radius:9px;background:var(--panel2)}
 .contact-icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -696,3 +696,7 @@ a:hover,a:focus-visible{color:var(--theme-accent)}
   .contact-quick-card a,
   .contact-quick-card strong{font-size:.98rem}
 }
+
+
+/* Quick-contact row spans the same content width as the panels below */
+.contact-page-content>.contact-quick-cards{width:100%;max-width:none}
